@@ -1,0 +1,218 @@
+/* Style général */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Liste des catégories */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+ul li {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px; /* Espace entre les éléments */
+}
+
+/* Nom de la catégorie */
+ul li::before {
+    content: none;
+}
+
+ul li > span,
+ul li > strong {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Container pour les boutons d'action */
+.actions-container {
+    display: flex;
+    gap: 12px; /* Espace entre les boutons */
+    align-items: center;
+}
+
+/* Style des boutons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Empêche le texte de se couper */
+}
+
+/* Bouton Modifier - Orange */
+.btn-warning {
+    background-color: #f39c12;
+    color: white;
+    min-width: 100px; /* Largeur minimale pour uniformité */
+}
+
+.btn-warning:hover {
+    background-color: #e67e22;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(243, 156, 18, 0.3);
+}
+
+/* Bouton Supprimer - Rouge */
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+    min-width: 110px; /* Largeur minimale pour uniformité */
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+/* Bouton Ajouter - Vert */
+.btn-success {
+    background-color: #27ae60;
+    color: white;
+    padding: 12px 24px;
+    margin-bottom: 20px;
+}
+
+.btn-success:hover {
+    background-color: #229954;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+}
+
+/* Bouton Retour - Gris */
+.btn-secondary {
+    background-color: #95a5a6;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 20px;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+/* Bouton Primaire - Bleu */
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+}
+
+/* Forms inline pour suppression */
+form[style*="inline"] {
+    display: inline-block;
+    margin: 0;
+}
+
+/* Table pour produits */
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin: 20px 0;
+}
+
+table th {
+    background-color: #34495e;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+table td {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+table tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Actions dans les tables */
+table td:last-child {
+    display: flex;
+    gap: 10px; /* Espace entre les boutons dans les tables */
+    align-items: center;
+}
+
+/* Formulaires */
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+    ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .actions-container {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .btn {
+        flex: 1;
+        text-align: center;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

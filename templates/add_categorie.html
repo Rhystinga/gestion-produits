@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une catégorie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <h1>Ajouter une catégorie</h1>
+    <form method="post">
+        <input type="text" name="nom" placeholder="Nom de la catégorie" required>
+        <button type="submit" class="btn btn-success">Ajouter</button>
+    </form>
+
+    <a href="/categories" class="btn btn-secondary">Retour</a>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Catégories</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <h1>Catégories</h1>
+
+    <!-- Bouton ajouter -->
+    <a href="/categories/ajouter" class="btn btn-success">+ Ajouter une catégorie</a>
+
+    <ul class="categories-list">
+      {% for cat in categories %}
+        <li class="categorie-item">
+          <span class="categorie-nom">{{ cat['nom'] }}</span>
+          <div class="categorie-actions">
+            <a href="/categories/modifier/{{ cat['id'] }}" class="btn btn-warning">Modifier</a>
+            <form action="/categories/supprimer/{{ cat['id'] }}" method="post" style="display:inline;">
+              <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+</body>
+</html>

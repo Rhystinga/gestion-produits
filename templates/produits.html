@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Produits</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <h1>Produits</h1>
+
+    <!-- Bouton Ajouter -->
+    <a href="/produits/ajouter" class="btn btn-primary">Ajouter un produit</a>
+
+    <table>
+        <tr>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Stock</th>
+            <th>Description</th>
+            <th>Catégorie</th>
+            <th>Actions</th>
+        </tr>
+        {% for p in produits %}
+        <tr>
+            <td data-label="Nom">{{ p['nom'] }}</td>
+            <td data-label="Prix">{{ p['prix'] }}€</td>
+            <td data-label="Stock">{{ p['stock'] }}</td>
+            <td data-label="Description">{{ p['description'] or '-' }}</td>
+            <td data-label="Catégorie">{{ p['categorie_nom'] or 'Aucune' }}</td>
+            <td data-label="Actions">
+                <!-- Bouton Modifier -->
+                <a href="/produits/modifier/{{ p['id'] }}" class="btn btn-warning">Modifier</a>
+
+                <!-- Bouton Supprimer -->
+                <form action="/produits/supprimer/{{ p['id'] }}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/categories" class="btn btn-secondary">Voir Catégories</a>
+</body>
+</html>
